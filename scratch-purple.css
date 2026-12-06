@@ -1,0 +1,901 @@
+:root[data-theme="scratch purple"] {
+  --grapo-purple-primary: #855cd6;
+  --grapo-purple-dark: #6f47c6;
+  --grapo-purple-light: #a985ee;
+  --grapo-purple-hover: #744cc8;
+  --editor-background: #f0f5fb;
+  --panel-background: #ffffff;
+  --panel-border: #d5dfec;
+  --workspace-background: #fbfdff;
+  --text-primary: #394452;
+  --text-secondary: #697789;
+  --bg: var(--editor-background);
+  --panel: var(--panel-background);
+  --panel-2: #f3f7fc;
+  --panel-3: #fff;
+  --line: var(--panel-border);
+  --text: var(--text-primary);
+  --muted: var(--text-secondary);
+  --accent: var(--grapo-purple-primary);
+  --accent-2: #ffbf00;
+  --palette-width: 252px !important;
+  --stage-panel-width: 392px !important;
+  --costume-sidebar-width: 116px !important;
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+:root[data-theme="scratch purple"] body {
+  background: var(--editor-background);
+}
+
+:root[data-theme="scratch purple"] #paletteResizeHandle,
+:root[data-theme="scratch purple"] #stageResizeHandle,
+:root[data-theme="scratch purple"] .assistant-mascot-button {
+  display: none !important;
+}
+
+:root[data-theme="scratch purple"] .app-shell {
+  grid-template-rows: 36px minmax(0, 1fr);
+  background: #dbe8f7;
+}
+
+:root[data-theme="scratch purple"] .topbar {
+  position: relative;
+  z-index: 80;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 9px;
+  gap: 8px;
+  border: 0;
+  background: var(--grapo-purple-primary);
+  box-shadow: none;
+  color: #fff;
+  backdrop-filter: none;
+}
+
+:root[data-theme="scratch purple"] .topbar .brand {
+  min-width: 70px;
+  width: 76px;
+  overflow: hidden;
+}
+
+:root[data-theme="scratch purple"] .topbar .brand img {
+  height: 27px !important;
+  width: auto !important;
+  max-width: 72px !important;
+  filter: brightness(0) invert(1);
+  object-fit: contain;
+}
+
+:root[data-theme="scratch purple"] .runbar {
+  margin-left: auto;
+  gap: 3px;
+}
+
+:root[data-theme="scratch purple"] .runbar button {
+  min-width: 0;
+  height: 27px;
+  padding: 0 8px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+:root[data-theme="scratch purple"] .runbar button:hover {
+  background: rgba(255,255,255,.14);
+}
+
+:root[data-theme="scratch purple"] .runbar :is(#runBtn,#stopBtn,#undoBtn,#newProjectBtn,#saveBtn,#loadBtn,#themeToggleBtn,#settingsBtn) {
+  display: none;
+}
+
+.scratch-purple-menu {
+  display: none;
+}
+
+:root[data-theme="scratch purple"] .scratch-purple-menu {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 0;
+  position: relative;
+}
+
+.scratch-purple-menu > button {
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.scratch-purple-menu > button:hover,
+.scratch-purple-menu > button[aria-expanded="true"] {
+  background: rgba(255,255,255,.14);
+}
+
+.scratch-purple-popover {
+  position: absolute;
+  top: 34px;
+  left: 0;
+  z-index: 200;
+  width: 170px;
+  display: grid;
+  gap: 3px;
+  padding: 6px;
+  border: 1px solid #cbd6e5;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(43,55,75,.22);
+}
+
+.scratch-purple-popover[hidden] { display: none; }
+
+.scratch-purple-popover button {
+  height: 30px;
+  justify-content: flex-start;
+  border: 0;
+  background: transparent;
+  color: #3f4958;
+  text-align: left;
+  font-size: 11px;
+}
+
+.scratch-purple-popover button:hover { background: #f0eaff; color: var(--grapo-purple-dark); }
+
+:root[data-theme="scratch purple"] .studio-grid {
+  grid-template-areas: "palette script stage";
+  grid-template-columns: 252px minmax(390px, 1fr) 392px;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  gap: 1px;
+  padding: 0;
+  background: #c9d7e7;
+  overflow: hidden;
+}
+
+:root[data-theme="scratch purple"] .studio-grid :is(.palette-panel,.script-panel,.stage-panel) {
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+}
+
+:root[data-theme="scratch purple"] .palette-panel {
+  height: 100%;
+  min-height: 0;
+  grid-template-columns: 86px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  border-right: 1px solid #cdd9e8;
+  background: #f9f9f9;
+}
+
+:root[data-theme="scratch purple"] .category-list {
+  height: 100%;
+  min-height: 0;
+  gap: 1px;
+  padding: 7px 4px 50px;
+  border-right: 1px solid #d5dfec;
+  background: #fff;
+  scrollbar-width: thin;
+}
+
+:root[data-theme="scratch purple"] .category-button {
+  position: relative;
+  height: 38px;
+  padding: 0 3px 0 20px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  text-align: left;
+  font-size: 9.5px;
+  line-height: 1.05;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+:root[data-theme="scratch purple"] .category-button::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
+}
+
+:root[data-theme="scratch purple"] .category-button:hover,
+:root[data-theme="scratch purple"] .category-button.active {
+  background: #f1f5fa;
+  border: 0;
+  box-shadow: none;
+}
+
+:root[data-theme="scratch purple"] .category-button.plugin-add-button {
+  margin-top: 4px;
+  border: 1px dashed currentColor;
+}
+
+:root[data-theme="scratch purple"] .block-palette {
+  height: 100%;
+  min-height: 0;
+  padding: 9px 7px 70px;
+  border: 0;
+  background: #f9f9f9;
+  box-shadow: inset -1px 0 #d9e0e8;
+  scrollbar-width: thin;
+}
+
+:root[data-theme="scratch purple"] .block.palette {
+  margin-bottom: 6px;
+  filter: saturate(.98);
+}
+
+:root[data-theme="scratch purple"] .script-panel {
+  grid-template-rows: 38px minmax(0, 1fr);
+}
+
+:root[data-theme="scratch purple"] .editor-mode-tabs {
+  min-height: 38px;
+  height: 38px;
+  gap: 0;
+  padding: 0 7px;
+  border-bottom: 1px solid #cbd8e8;
+  background: #edf4fb;
+}
+
+:root[data-theme="scratch purple"] .editor-mode {
+  min-width: 0;
+  height: 31px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 5px 5px 0 0;
+  background: transparent;
+  color: #667487;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+:root[data-theme="scratch purple"] .editor-mode.active {
+  color: var(--grapo-purple-primary);
+  background: #fff;
+  box-shadow: inset 0 -2px 0 var(--grapo-purple-primary);
+}
+
+:root[data-theme="scratch purple"] :is(#animations3DModeBtn,#lightingModeBtn,#toolboxModeBtn,#pluginCreatorModeBtn) {
+  display: none !important;
+}
+
+:root[data-theme="scratch purple"] #costumesModeBtn { font-size: 0; }
+:root[data-theme="scratch purple"] #costumesModeBtn::after { content: "Fantasias"; font-size: 10.5px; }
+
+:root[data-theme="scratch purple"] #scriptWorkspace {
+  min-height: 0;
+}
+
+:root[data-theme="scratch purple"] #scriptWorkspace > .panel-bar,
+:root[data-theme="scratch purple"] #scriptTabs,
+:root[data-theme="scratch purple"] #scriptWorkspace > .sprites-panel {
+  display: none !important;
+}
+
+:root[data-theme="scratch purple"] .script-area {
+  height: 100%;
+  min-height: 100%;
+  padding: 14px 20px 80px;
+  background-color: var(--workspace-background);
+  background-image: radial-gradient(circle, rgba(112,133,158,.17) 1px, transparent 1px);
+  background-size: 22px 22px;
+  scrollbar-color: #b9c5d3 transparent;
+}
+
+:root[data-theme="scratch purple"] .stage-panel {
+  position: relative;
+  padding-top: 34px;
+  border-left: 1px solid #cbd8e8;
+  background: #edf4fb;
+}
+
+.scratch-purple-stage-tools {
+  display: none;
+}
+
+:root[data-theme="scratch purple"] .scratch-purple-stage-tools {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  border-bottom: 1px solid #cbd8e8;
+  background: #edf4fb;
+}
+
+.scratch-purple-stage-tools button {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #59677a;
+  font-weight: 900;
+}
+
+.scratch-purple-stage-tools button:hover { background: #fff; border-color: #ced9e7; }
+.scratch-purple-stage-tools .flag { color: #20a94b; font-size: 17px; }
+.scratch-purple-stage-tools .stop { color: #ea6878; font-size: 15px; }
+.scratch-purple-stage-tools .spacer { flex: 1; }
+
+:root[data-theme="scratch purple"] .stage-frame {
+  width: calc(100% - 14px);
+  max-width: none;
+  margin: 7px;
+  border: 1px solid #becddd;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+:root[data-theme="scratch purple"] .stage-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+:root[data-theme="scratch purple"][data-scratch-stage-size="large"] {
+  --stage-panel-width: min(52vw, 610px) !important;
+}
+
+:root[data-theme="scratch purple"] .stage-scroll {
+  min-height: 0;
+  padding: 0;
+  background: #eaf2fb;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+:root[data-theme="scratch purple"] .stage-scroll > :not(.properties-panel):not(#spriteList):not(#scrollIndicator) {
+  display: none !important;
+}
+
+:root[data-theme="scratch purple"] .properties-panel {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(110px, 1.5fr) repeat(4, minmax(52px, .7fr));
+  gap: 5px;
+  padding: 8px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid #cad7e6;
+  border-radius: 0;
+  background: #fff;
+}
+
+:root[data-theme="scratch purple"] .properties-panel label {
+  gap: 2px;
+  color: #607087;
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+:root[data-theme="scratch purple"] .properties-panel input,
+:root[data-theme="scratch purple"] .properties-panel select {
+  width: 100%;
+  height: 27px;
+  min-width: 0;
+  padding: 0 7px;
+  border: 1px solid #d2ddea;
+  border-radius: 14px;
+  background: #fff;
+  color: #3f4b5b;
+  font-size: 10px;
+}
+
+:root[data-theme="scratch purple"] .properties-panel > :nth-child(n+7) {
+  display: none !important;
+}
+
+:root[data-theme="scratch purple"] .properties-panel label:has(#spriteVisibleInput) {
+  display: flex !important;
+  align-items: center;
+  grid-column: 1 / -1;
+  gap: 5px;
+}
+
+:root[data-theme="scratch purple"] #spriteVisibleInput {
+  width: 26px;
+  display: inline-block !important;
+}
+
+:root[data-theme="scratch purple"] .sprite-list {
+  flex: 1 1 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  grid-auto-rows: minmax(88px, max-content);
+  align-content: start;
+  gap: 6px;
+  min-height: 0;
+  padding: 8px 52px 72px 8px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+
+:root[data-theme="scratch purple"] #scrollIndicator {
+  display: none !important;
+}
+
+:root[data-theme="scratch purple"] .sprite-tile {
+  min-width: 0;
+  height: 82px;
+  padding: 5px;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  background: #f6f9fd;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+:root[data-theme="scratch purple"] .sprite-tile.active {
+  border-color: var(--grapo-purple-primary);
+  background: #eee7ff;
+}
+
+:root[data-theme="scratch purple"] .sprite-thumb {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 3px;
+}
+
+:root[data-theme="scratch purple"] .sprite-meta {
+  min-width: 0;
+  font-size: 9px;
+  text-align: center;
+}
+
+:root[data-theme="scratch purple"] .sprite-meta span { display: none; }
+
+.scratch-purple-adders {
+  display: none;
+}
+
+:root[data-theme="scratch purple"] .scratch-purple-adders {
+  position: absolute;
+  right: 13px;
+  bottom: 14px;
+  z-index: 25;
+  display: grid;
+  gap: 7px;
+}
+
+.scratch-purple-adders button {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--grapo-purple-primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(82,54,145,.28);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.scratch-purple-adders button:hover { background: var(--grapo-purple-hover); }
+
+:root[data-theme="scratch purple"] .costume-workspace {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #edf4fb;
+}
+
+:root[data-theme="scratch purple"] .costumes-panel {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 132px minmax(0,1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
+  background: #fff;
+  overflow: hidden;
+}
+
+:root[data-theme="scratch purple"] .costumes-sidebar {
+  min-width: 0;
+  min-height: 0;
+  width: auto;
+  border-right: 1px solid #cedae8;
+  background: #eef4fb;
+  overflow: hidden;
+}
+
+:root[data-theme="scratch purple"] .costume-editor {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+  background: #fff;
+}
+
+:root[data-theme="scratch purple"] .scratch-purple-paint-mount {
+  grid-row: 1;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100% !important;
+  overflow: hidden;
+}
+
+:root[data-theme="scratch purple"] .costumes-toolbar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  padding: 6px;
+}
+
+:root[data-theme="scratch purple"] .costumes-toolbar input[type="url"],
+:root[data-theme="scratch purple"] .costumes-toolbar #addUrlCostumeBtn,
+:root[data-theme="scratch purple"] .costumes-toolbar #add3DAnimationBtn {
+  display: none !important;
+}
+
+:root[data-theme="scratch purple"] #addCostumeBtn {
+  height: 30px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--grapo-purple-primary);
+  color: #fff;
+}
+
+:root[data-theme="scratch purple"] .costume-list {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 4px 6px 60px;
+  background: transparent;
+}
+
+:root[data-theme="scratch purple"] .costume-tile {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  grid-template-rows: 55px 20px;
+  gap: 2px;
+  min-height: 80px;
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  background: #fff;
+  overflow: hidden;
+}
+
+:root[data-theme="scratch purple"] .costume-tile.active {
+  border-color: var(--grapo-purple-primary);
+  background: #eee7ff;
+}
+
+:root[data-theme="scratch purple"] .costume-thumb {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 55px;
+  object-fit: contain;
+  background:
+    linear-gradient(45deg,#eef2f7 25%,transparent 25%,transparent 75%,#eef2f7 75%),
+    linear-gradient(45deg,#eef2f7 25%,#fff 25%,#fff 75%,#eef2f7 75%);
+  background-size: 12px 12px;
+  background-position: 0 0,6px 6px;
+}
+
+:root[data-theme="scratch purple"] .costume-name {
+  grid-column: 1 / -1;
+  height: 20px;
+  padding: 0 3px;
+  border: 0;
+  background: transparent;
+  font-size: 9px;
+  text-align: center;
+}
+
+:root[data-theme="scratch purple"] .costume-tile > button { display: none !important; }
+:root[data-theme="scratch purple"] .costume-editor-toolbar,
+:root[data-theme="scratch purple"] .paint-dock { display: none !important; }
+
+.scratch-purple-costume-actions {
+  display: none;
+}
+
+:root[data-theme="scratch purple"] .scratch-purple-costume-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 5px 6px 7px;
+  border-top: 1px solid #d3dfec;
+}
+
+.scratch-purple-costume-actions button {
+  min-width: 0;
+  height: 27px;
+  padding: 0 4px;
+  border: 1px solid #d6dfeb;
+  border-radius: 5px;
+  background: #fff;
+  color: #5c687a;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.scratch-purple-costume-actions button:hover {
+  border-color: var(--grapo-purple-primary);
+  color: var(--grapo-purple-primary);
+  background: #f2edff;
+}
+
+.scratch-purple-paint {
+  display: none;
+}
+
+:root[data-theme="scratch purple"] .scratch-purple-paint {
+  height: 100%;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 72px minmax(0,1fr) 34px;
+  background: #fff;
+}
+
+.spp-topbar {
+  display: grid;
+  grid-template-rows: 34px 38px;
+  min-width: 0;
+  border-bottom: 1px solid #d2deeb;
+  background: #fff;
+}
+
+.spp-title-row,
+.spp-action-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 4px 8px;
+}
+
+.spp-title-row { border-bottom: 1px solid #edf1f6; }
+.spp-title-row label { display: flex; align-items: center; gap: 5px; text-transform: none; }
+
+.spp-title-row input[type="text"] {
+  width: 130px;
+  height: 25px;
+  border: 1px solid #d5dfeb;
+  border-radius: 13px;
+  padding: 0 10px;
+  font-size: 10px;
+}
+
+.spp-action-row { overflow-x: auto; scrollbar-width: none; }
+.spp-action-row::-webkit-scrollbar { display:none; }
+
+.spp-button,
+.spp-tool {
+  height: 29px;
+  min-width: 30px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #59667a;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.spp-button:hover,
+.spp-tool:hover { background: #f1edf9; border-color: #ddd3f3; }
+.spp-button.active,
+.spp-tool.active { background: var(--grapo-purple-primary); color: #fff; }
+.spp-button svg,
+.spp-tool svg { width: 17px; height: 17px; vertical-align: middle; pointer-events: none; }
+.spp-button span,
+.spp-tool span { pointer-events:none; }
+
+.spp-color-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #677489;
+  font-size: 9px;
+}
+
+.spp-color-label input[type="color"] {
+  width: 29px;
+  height: 25px;
+  padding: 2px;
+  border: 1px solid #ccd8e7;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.spp-number {
+  width: 46px;
+  height: 25px;
+  border: 1px solid #ccd8e7;
+  border-radius: 12px;
+  padding: 0 6px;
+  font-size: 10px;
+}
+
+.spp-main {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 48px minmax(0,1fr);
+  background: #f7f9fc;
+}
+
+.spp-tools {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 7px;
+  border-right: 1px solid #d6e0ec;
+  background: #fff;
+}
+
+.spp-tool {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+
+.spp-canvas-shell {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 18px;
+  background: #f6f8fb;
+}
+
+.spp-canvas-stage {
+  position: relative;
+  width: min(720px, calc(100% - 8px));
+  aspect-ratio: 4 / 3;
+  height: auto;
+  min-width: 480px;
+  transform-origin: center center;
+  background:
+    linear-gradient(45deg,#e9eef5 25%,transparent 25%,transparent 75%,#e9eef5 75%),
+    linear-gradient(45deg,#e9eef5 25%,#fff 25%,#fff 75%,#e9eef5 75%);
+  background-size: 18px 18px;
+  background-position: 0 0,9px 9px;
+  box-shadow: 0 1px 0 #ccd7e4, 0 0 0 1px #d8e1eb;
+}
+
+.spp-canvas-stage::before,
+.spp-canvas-stage::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  background: rgba(126,93,205,.18);
+}
+.spp-canvas-stage::before { width: 1px; top: 0; bottom: 0; left: 50%; }
+.spp-canvas-stage::after { height: 1px; left: 0; right: 0; top: 50%; }
+
+.spp-canvas-stage canvas,
+.spp-canvas-stage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.spp-canvas-stage svg { overflow: visible; }
+.spp-canvas-stage svg .spp-selected { filter: drop-shadow(0 0 1px var(--grapo-purple-primary)); }
+.spp-selection-box {
+  fill: none;
+  stroke: var(--grapo-purple-primary);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+  pointer-events: none;
+}
+.spp-selection-handle {
+  fill: #fff;
+  stroke: var(--grapo-purple-primary);
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+
+.spp-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 8px;
+  border-top: 1px solid #d6e0ec;
+  background: #fff;
+  color: #6b788b;
+  font-size: 9px;
+}
+
+.spp-status .grow { flex: 1; }
+.spp-mode {
+  height: 26px;
+  border: 1px solid #d2dcea;
+  border-radius: 13px;
+  background: #fff;
+  color: #5d6a7d;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.spp-mode.active { border-color: var(--grapo-purple-primary); color: var(--grapo-purple-primary); background: #f2edff; }
+.spp-zoom { min-width: 42px; text-align:center; font-weight:700; color:#59677a; }
+
+:root[data-theme="scratch purple"] .theme-card[data-theme-preview="scratch purple"] i:nth-child(1) { background:#fff; }
+:root[data-theme="scratch purple"] .theme-card[data-theme-preview="scratch purple"] i:nth-child(2) { background:#855cd6; }
+:root[data-theme="scratch purple"] .theme-card[data-theme-preview="scratch purple"] i:nth-child(3) { background:#eaf2fb; }
+.theme-card[data-theme-preview="scratch purple"] i:nth-child(1) { background:#fff; }
+.theme-card[data-theme-preview="scratch purple"] i:nth-child(2) { background:#855cd6; }
+.theme-card[data-theme-preview="scratch purple"] i:nth-child(3) { background:#eaf2fb; }
+
+@media (max-width: 1120px) {
+  :root[data-theme="scratch purple"] {
+    --palette-width: 218px !important;
+    --stage-panel-width: 330px !important;
+  }
+  :root[data-theme="scratch purple"] .studio-grid {
+    grid-template-areas: "palette script stage" !important;
+    grid-template-columns: 218px minmax(330px,1fr) 330px !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+  }
+  :root[data-theme="scratch purple"] .stage-panel { grid-column: auto; }
+  :root[data-theme="scratch purple"] .palette-panel { grid-template-columns: 76px minmax(0,1fr); }
+  :root[data-theme="scratch purple"] .category-button { font-size: 8.5px; padding-left:18px; }
+  :root[data-theme="scratch purple"] .properties-panel { grid-template-columns: repeat(3,minmax(58px,1fr)); }
+  .spp-canvas-stage { width: min(620px, calc(100% - 8px)); height: auto; }
+}
+
+@media (max-width: 860px) {
+  :root[data-theme="scratch purple"] .studio-grid {
+    grid-template-areas: "palette script" "stage stage" !important;
+    grid-template-columns: 210px minmax(320px,1fr) !important;
+    grid-template-rows: minmax(420px,1fr) minmax(330px,46vh) !important;
+    overflow: auto;
+  }
+  :root[data-theme="scratch purple"] .stage-panel { grid-column: 1 / -1; min-height: 330px; }
+  :root[data-theme="scratch purple"] .stage-frame { max-width: 420px; margin-inline:auto; }
+  :root[data-theme="scratch purple"] .stage-scroll { display:grid; grid-template-columns: 1fr 1fr; gap:7px; }
+  :root[data-theme="scratch purple"] .properties-panel { margin:0; }
+  .spp-canvas-stage { width: min(520px, calc(100% - 8px)); height: auto; min-width: 360px; }
+}

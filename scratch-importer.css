@@ -1,0 +1,307 @@
+.scratch-import-overlay,
+.scratch-player-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(30, 18, 48, .72);
+  backdrop-filter: blur(8px);
+}
+
+.scratch-import-overlay.hidden-modal,
+.scratch-player-overlay.hidden-modal {
+  display: none;
+}
+
+.scratch-import-shell {
+  width: min(760px, 96vw);
+  max-height: min(780px, 92vh);
+  overflow: auto;
+  border: 1px solid rgba(133, 83, 232, .35);
+  border-radius: 22px;
+  background: #fff;
+  color: #2f2440;
+  box-shadow: 0 28px 80px rgba(22, 12, 38, .38);
+}
+
+.scratch-import-header,
+.scratch-player-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 20px;
+  background: linear-gradient(135deg, #6f3dcc, #9367ef);
+  color: #fff;
+}
+
+.scratch-import-header > div {
+  display: grid;
+  gap: 2px;
+}
+
+.scratch-import-header span {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: .82;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.scratch-import-header strong {
+  font-size: 20px;
+}
+
+.scratch-import-close {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .16);
+  color: inherit;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.scratch-import-entry,
+.scratch-import-result,
+.scratch-offline-section,
+.scratch-conversion-report {
+  margin: 18px 20px;
+}
+
+.scratch-import-entry label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+.scratch-import-input-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.scratch-import-input-row input {
+  min-width: 0;
+  height: 44px;
+  border: 2px solid #ddd4ec;
+  border-radius: 12px;
+  padding: 0 13px;
+  font: inherit;
+  outline: none;
+}
+
+.scratch-import-input-row input:focus {
+  border-color: #8553e8;
+  box-shadow: 0 0 0 3px rgba(133, 83, 232, .13);
+}
+
+.scratch-import-shell button,
+.scratch-player-shell button {
+  min-height: 38px;
+  border: 1px solid #d6c9e9;
+  border-radius: 11px;
+  padding: 0 14px;
+  background: #f6f1fd;
+  color: #4f2c79;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.scratch-import-shell button.primary {
+  border-color: #7543d3;
+  background: #8553e8;
+  color: #fff;
+}
+
+.scratch-import-shell button.danger {
+  border-color: #ffd2d2;
+  background: #fff0f0;
+  color: #a32222;
+}
+
+.scratch-import-shell button:disabled {
+  cursor: progress;
+  opacity: .55;
+}
+
+.scratch-import-status {
+  margin: 12px 0 8px;
+  font-size: 14px;
+}
+
+.scratch-import-status.error,
+.scratch-conversion-report .warning {
+  color: #a12b2b;
+}
+
+.scratch-import-progress {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #eee8f6;
+}
+
+.scratch-import-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8553e8, #bf8cff);
+  transition: width .18s ease;
+}
+
+.scratch-import-progress-text {
+  display: block;
+  min-height: 18px;
+  margin-top: 6px;
+  color: #796b88;
+}
+
+.scratch-import-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid #e2d8f0;
+  border-radius: 15px;
+  background: #fbf9fe;
+}
+
+.scratch-import-result > div:first-child,
+.scratch-offline-heading {
+  display: grid;
+  gap: 3px;
+}
+
+.scratch-import-result span,
+.scratch-offline-heading span,
+.scratch-offline-card small {
+  color: #756982;
+  font-size: 12px;
+}
+
+.scratch-import-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.scratch-conversion-report {
+  display: grid;
+  gap: 5px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #f2ecfb;
+}
+
+.scratch-offline-section {
+  padding-top: 16px;
+  border-top: 1px solid #eee7f5;
+}
+
+.scratch-offline-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.scratch-offline-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #e6def0;
+  border-radius: 13px;
+}
+
+.scratch-offline-card > div:first-child {
+  display: grid;
+  gap: 3px;
+}
+
+.scratch-offline-card > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.scratch-offline-empty {
+  color: #776a85;
+}
+
+.scratch-import-shell .hidden,
+.scratch-conversion-report.hidden {
+  display: none;
+}
+
+.scratch-player-shell {
+  width: min(980px, 96vw);
+  overflow: hidden;
+  border-radius: 20px;
+  background: #17131e;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .55);
+}
+
+.scratch-player-header {
+  padding: 12px 14px;
+}
+
+.scratch-player-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.scratch-player-controls button {
+  min-width: 38px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-color: rgba(255, 255, 255, .22);
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+}
+
+.scratch-player-mount {
+  display: grid;
+  place-items: center;
+  min-height: min(72vh, 620px);
+  padding: 18px;
+  background: #111;
+  color: #fff;
+}
+
+.scratch-project-canvas {
+  width: min(100%, calc(72vh * 4 / 3));
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: #fff;
+  outline: none;
+  image-rendering: auto;
+}
+
+.scratch-player-shell:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+}
+
+.scratch-player-shell:fullscreen .scratch-player-mount {
+  min-height: calc(100vh - 60px);
+}
+
+@media (max-width: 650px) {
+  .scratch-import-overlay,
+  .scratch-player-overlay { padding: 8px; }
+  .scratch-import-input-row { grid-template-columns: 1fr; }
+  .scratch-import-result,
+  .scratch-offline-card { align-items: stretch; flex-direction: column; }
+  .scratch-import-actions button { flex: 1; }
+}

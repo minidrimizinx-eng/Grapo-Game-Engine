@@ -1,0 +1,190 @@
+.grapo-purchase-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  display: none;
+  place-items: center;
+  padding: 24px;
+  background: rgba(14, 8, 28, .64);
+  backdrop-filter: blur(9px);
+}
+
+.grapo-purchase-overlay.open { display: grid; }
+
+.grapo-purchase-card {
+  width: min(430px, 94vw);
+  border: 1px solid rgba(124, 92, 255, .32);
+  border-radius: 22px;
+  padding: 24px;
+  color: #171220;
+  background: linear-gradient(180deg, #fff 0%, #f7f4ff 100%);
+  box-shadow: 0 28px 90px rgba(20, 10, 45, .36);
+}
+
+.grapo-purchase-card h2 {
+  margin: 5px 0 18px;
+  font-size: 26px;
+}
+
+.gp-purchase-eyebrow {
+  color: #7654ef;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+
+.gp-purchase-product {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px;
+  border: 1px solid #e6defb;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.gp-purchase-product.compact { margin: 18px 0; }
+.gp-purchase-product div { min-width: 0; display: grid; gap: 3px; }
+.gp-purchase-product strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
+.gp-purchase-product small { color: #7758dd; font-weight: 900; }
+
+.gp-purchase-image {
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  border-radius: 13px;
+  object-fit: contain;
+  background: #f4f0ff;
+}
+
+.gp-purchase-placeholder {
+  display: grid;
+  place-items: center;
+  color: #7654ef;
+  font-weight: 1000;
+  font-size: 22px;
+}
+
+.gp-purchase-summary {
+  display: grid;
+  gap: 1px;
+  margin: 16px 0;
+  overflow: hidden;
+  border: 1px solid #e7e0f7;
+  border-radius: 14px;
+  background: #e7e0f7;
+}
+
+.gp-purchase-summary > div,
+.gp-purchase-balance-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 13px;
+  background: #fff;
+}
+
+.gp-purchase-summary span,
+.gp-purchase-balance-line span { color: #766f80; font-size: 13px; }
+.gp-purchase-summary strong,
+.gp-purchase-balance-line strong { font-size: 14px; }
+.gp-purchase-summary .danger { color: #c33a54; }
+
+.gp-purchase-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.gp-purchase-actions button,
+.grapo-purchase-card > .gp-purchase-main {
+  min-height: 42px;
+  border: 0;
+  border-radius: 11px;
+  padding: 0 17px;
+  font: inherit;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.gp-purchase-actions button:not(.gp-purchase-main) { color: #524c5e; background: #eeeaf5; }
+.gp-purchase-main { color: #fff !important; background: linear-gradient(135deg, #7955f2, #9a58ef) !important; }
+.gp-purchase-main:disabled { opacity: .45; cursor: not-allowed; }
+.grapo-purchase-card > .gp-purchase-main { width: 100%; margin-top: 16px; }
+
+.gp-purchase-progress {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e7dffa;
+}
+
+.gp-purchase-progress i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7350ed, #b25beb);
+  transition: width .08s linear;
+}
+
+.gp-purchase-countdown {
+  display: block;
+  margin-top: 7px;
+  text-align: center;
+  color: #796f87;
+  font-variant-numeric: tabular-nums;
+}
+
+.gp-purchase-warning,
+.gp-purchase-result-reason {
+  margin: 12px 0 0;
+  color: #a73c52;
+  font-size: 13px;
+}
+
+.gp-purchase-success-mark,
+.gp-purchase-result-icon {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 13px;
+  border-radius: 50%;
+  font-size: 32px;
+  font-weight: 1000;
+}
+
+.gp-purchase-success-mark {
+  color: #fff;
+  background: #36b36b;
+  animation: gpPurchaseConfirm .42s cubic-bezier(.2, 1.35, .45, 1);
+}
+
+.gp-purchase-result-icon.failed { color: #fff; background: #da4c63; }
+.gp-purchase-result-icon.cancelled { color: #fff; background: #8f849f; }
+
+@keyframes gpPurchaseConfirm {
+  from { opacity: 0; transform: scale(.35) rotate(-18deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.asset-market-price {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 25px;
+  padding: 0 9px;
+  border-radius: 999px;
+  color: #6544d7;
+  background: #eee8ff;
+  font-size: 12px;
+  font-weight: 950;
+}
+
+.asset-market-buy-owned {
+  opacity: .7;
+  cursor: default !important;
+}

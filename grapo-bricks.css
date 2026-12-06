@@ -1,0 +1,1345 @@
+/* GrapoBricks is intentionally isolated behind one root attribute. */
+.grapo-bricks-masthead,
+.grapo-bricks-home-grid,
+.grapo-bricks-corner-avatar,
+.grapo-bricks-avatar-tab,
+.grapo-bricks-catalog-tab {
+  display: none;
+}
+
+.grapo-bricks-mode-button {
+  white-space: nowrap;
+}
+
+:root[data-grapo-bricks="true"] {
+  --bg: #ececea;
+  --panel: #f7f7f5;
+  --panel-2: #e5e5e3;
+  --panel-3: #ffffff;
+  --text: #202326;
+  --muted: #5f6264;
+  --line: #6f7375;
+  --accent: #246ca6;
+  --accent-2: #f6d13b;
+  --danger: #b53127;
+}
+
+:root[data-grapo-bricks="true"] body {
+  background-color: #d9d9d5;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.22) 0, rgba(255,255,255,.22) 1px, transparent 1px, transparent 3px),
+    linear-gradient(90deg, #d2d2cf, #f3f3f0 50%, #d2d2cf);
+  color: #202326;
+  font-family: Verdana, Tahoma, Arial, sans-serif;
+  font-size: 12px;
+}
+
+:root[data-grapo-bricks="true"] :is(button, input, select, textarea) {
+  border: 1px solid #696d70;
+  border-radius: 1px;
+  font-family: Verdana, Tahoma, Arial, sans-serif;
+}
+
+:root[data-grapo-bricks="true"] button {
+  min-height: 27px;
+  background: linear-gradient(#fff, #d8d8d5);
+  color: #202326;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #aaa;
+  font-size: 11px;
+}
+
+:root[data-grapo-bricks="true"] button:hover {
+  border-color: #2f5779;
+  background: linear-gradient(#fff, #c8dbea);
+}
+
+:root[data-grapo-bricks="true"] :is(button.primary, .community-nav button.active, .editor-mode.active, .script-tab.active, .category-button.active) {
+  border-color: #244e72;
+  background: linear-gradient(#6ea1cc, #3975aa);
+  color: #fff;
+  text-shadow: 0 1px #274e70;
+}
+
+:root[data-grapo-bricks="true"] :is(input, select, textarea) {
+  background: #fff;
+  color: #181a1c;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,.18);
+}
+
+:root[data-grapo-bricks="true"] .community-view {
+  width: min(1050px, calc(100% - 20px));
+  min-height: 100dvh;
+  margin: 18px auto 40px;
+  border: 1px solid #54595b;
+  background: #fafaf8;
+  box-shadow: 0 2px 10px rgba(0,0,0,.24);
+  filter: saturate(.88) contrast(.98);
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-masthead {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 78px;
+  overflow: hidden;
+  border-bottom: 1px solid #273f42;
+  background: linear-gradient(105deg, #4e5652 0 22%, #41876a 45%, #32837d 70%, #45686d);
+}
+
+.grapo-bricks-masthead-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: .55;
+}
+
+.grapo-bricks-masthead-scene::before,
+.grapo-bricks-masthead-scene::after,
+.grapo-bricks-masthead-scene i {
+  position: absolute;
+  content: "";
+  background: rgba(52, 61, 54, .68);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+}
+
+.grapo-bricks-masthead-scene::before { left: 20px; bottom: 0; width: 100px; height: 53px; }
+.grapo-bricks-masthead-scene::after { right: 180px; bottom: -10px; width: 150px; height: 45px; transform: skewX(-32deg); }
+.grapo-bricks-masthead-scene i:nth-child(1) { left: 112px; bottom: 0; width: 48px; height: 70px; }
+.grapo-bricks-masthead-scene i:nth-child(2) { left: 160px; bottom: 0; width: 115px; height: 33px; }
+.grapo-bricks-masthead-scene i:nth-child(3) { right: 42px; top: 9px; width: 58px; height: 24px; }
+.grapo-bricks-masthead-scene i:nth-child(4) { right: 112px; bottom: 0; width: 72px; height: 58px; }
+
+.grapo-bricks-wordmark {
+  z-index: 1;
+  grid-column: 2;
+  display: grid;
+  justify-items: center;
+  transform: rotate(-2deg);
+  color: #fff;
+  text-shadow: 2px 2px #8b2020, -2px -2px #8b2020, 2px -2px #8b2020, -2px 2px #8b2020, 0 3px #333;
+}
+
+.grapo-bricks-wordmark strong {
+  font-family: "Arial Black", Impact, sans-serif;
+  font-size: clamp(27px, 4vw, 43px);
+  font-style: italic;
+  letter-spacing: -2px;
+}
+
+.grapo-bricks-wordmark span {
+  padding: 1px 5px;
+  background: #a82d2d;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-shadow: none;
+}
+
+:root[data-grapo-bricks="true"] #grapoBricksMastheadCreateBtn {
+  z-index: 1;
+  grid-column: 3;
+  justify-self: end;
+  min-width: 205px;
+  max-width: calc(100% - 16px);
+  margin-right: 15px;
+  border: 2px solid #303416;
+  border-radius: 7px;
+  background: linear-gradient(#ffed6c, #f3c82c);
+  color: #111;
+  box-shadow: inset 0 1px #fff7aa, 1px 2px rgba(0,0,0,.25);
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-size: 17px;
+  font-weight: 900;
+  text-shadow: 0 1px #fff5a0;
+}
+
+:root[data-grapo-bricks="true"] .community-topbar {
+  position: static;
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 5px;
+  min-height: 34px;
+  padding: 3px 9px;
+  border-bottom: 1px solid #2c5275;
+  background: linear-gradient(#78a8cf, #4e83b4);
+}
+
+:root[data-grapo-bricks="true"] .community-brand {
+  display: none;
+}
+
+:root[data-grapo-bricks="true"] .community-nav {
+  flex: 1 1 760px;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  row-gap: 2px;
+  overflow: visible;
+}
+
+:root[data-grapo-bricks="true"] .community-nav button {
+  flex: 0 0 auto;
+  max-width: 100%;
+  min-height: 25px;
+  padding: 0 9px;
+  border: 0;
+  border-right: 1px solid rgba(255,255,255,.55);
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  font-weight: 900;
+  text-shadow: 0 1px #30597d;
+}
+
+:root[data-grapo-bricks="true"] .community-nav button:hover,
+:root[data-grapo-bricks="true"] .community-nav button.active {
+  background: rgba(26, 68, 105, .35);
+}
+
+:root[data-grapo-bricks="true"] .community-nav button::before {
+  content: "|";
+  margin-right: 8px;
+  color: rgba(255,255,255,.62);
+}
+
+:root[data-grapo-bricks="true"] .community-nav button:first-child::before {
+  content: "My GrapoBrick |";
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-avatar-tab {
+  display: inline-block;
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-catalog-tab {
+  display: inline-block;
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-avatar-tab::before {
+  content: "|";
+}
+
+:root[data-grapo-bricks="true"] .community-language-select,
+:root[data-grapo-bricks="true"] .community-icon-btn {
+  flex: 0 0 auto;
+  min-height: 24px;
+  margin-left: 5px;
+  border-color: #315d82;
+  background: #f6f6f4;
+  color: #1d3448;
+  text-shadow: none;
+}
+
+:root[data-grapo-bricks="true"] .community-language-select {
+  max-width: 132px;
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-mode-button {
+  border: 1px solid #392b05 !important;
+  border-radius: 3px !important;
+  background: linear-gradient(#ffe86b, #efc62c) !important;
+  color: #171717 !important;
+  text-shadow: 0 1px #fff3a0 !important;
+}
+
+:root[data-grapo-bricks="true"] .community-profile-button {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin-left: 5px;
+  color: #fff;
+}
+
+:root[data-grapo-bricks="true"] .community-profile-button #communityHeaderName {
+  max-width: 90px;
+}
+
+:root[data-grapo-bricks="true"] .community-main {
+  width: 100%;
+  padding: 9px;
+}
+
+:root[data-grapo-bricks="true"] :is(#communityGamesPanel, #communityGameDetailPanel, #communityProfilePagePanel, #communitySocialPanel, #communityDocsPanel, #communityMarketPanel, #communityDonationsPanel, #communityAuthPanel) {
+  min-height: 560px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: #fafaf8;
+  box-shadow: none;
+}
+
+:root[data-grapo-bricks="true"] #communityGamesPanel .engine-intro-band {
+  display: none;
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-home-grid {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 9px;
+  margin-bottom: 9px;
+}
+
+.grapo-bricks-login-panel,
+.grapo-bricks-playworld {
+  border: 1px solid #5f6466;
+  background: #f5f5f3;
+}
+
+.grapo-bricks-login-panel {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-height: 355px;
+}
+
+.grapo-bricks-login-panel > strong {
+  padding: 4px 6px;
+  border-bottom: 1px solid #74787a;
+  background: linear-gradient(#ececeb, #d2d2d0);
+  font-size: 10px;
+}
+
+.grapo-bricks-login-panel label {
+  display: grid;
+  gap: 2px;
+  padding: 0 6px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.grapo-bricks-login-panel input {
+  min-height: 24px;
+  border-style: dashed;
+}
+
+.grapo-bricks-login-panel > button:not(.grapo-bricks-text-button) {
+  justify-self: center;
+  min-height: 23px;
+  margin-top: 2px;
+  padding: 0 17px;
+}
+
+.grapo-bricks-text-button {
+  min-height: 18px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #777 !important;
+  font-size: 8px !important;
+  text-decoration: underline;
+}
+
+.grapo-bricks-mini-avatar {
+  position: relative;
+  width: 110px;
+  height: 142px;
+  margin: 16px auto 0;
+}
+
+.grapo-bricks-mini-avatar i {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(0,0,0,.38);
+  box-shadow: inset -5px -5px rgba(0,0,0,.12), inset 3px 3px rgba(255,255,255,.25);
+  font-style: normal;
+  font-weight: 900;
+}
+
+.grapo-bricks-mini-avatar .head { left: 40px; top: 7px; width: 38px; height: 25px; border-radius: 4px; background: #f7df32 url("assets/grapobrick/faces/classic-smile.png") center/contain no-repeat; }
+.grapo-bricks-mini-avatar .head::after { content: none; }
+.grapo-bricks-mini-avatar .torso { left: 30px; top: 37px; width: 54px; height: 52px; background: #2474b5; color: #fff; }
+.grapo-bricks-mini-avatar .arm { top: 39px; width: 25px; height: 68px; background: #f7df32; }
+.grapo-bricks-mini-avatar .arm.left { left: 4px; transform: rotate(7deg); }
+.grapo-bricks-mini-avatar .arm.right { right: 2px; transform: rotate(-7deg); }
+.grapo-bricks-mini-avatar .leg { top: 88px; width: 30px; height: 51px; background: #3a9a61; }
+.grapo-bricks-mini-avatar .leg.left { left: 27px; transform: rotate(4deg); }
+.grapo-bricks-mini-avatar .leg.right { right: 23px; transform: rotate(-4deg); }
+
+.grapo-bricks-playworld {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-rows: auto minmax(280px, 1fr);
+  gap: 8px;
+  padding: 8px;
+}
+
+.grapo-bricks-playworld > header {
+  grid-column: 1 / -1;
+}
+
+.grapo-bricks-playworld h1 {
+  margin: 0 0 5px;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.grapo-bricks-playworld > header > strong {
+  font-size: 13px;
+}
+
+.grapo-bricks-features {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.grapo-bricks-features > div {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+  gap: 7px;
+}
+
+.grapo-bricks-features b {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid #3a4955;
+  background: linear-gradient(135deg, #9bc3df, #2f618c);
+  color: #fff;
+  font-size: 24px;
+  text-shadow: 1px 1px #263e52;
+}
+
+.grapo-bricks-features span {
+  display: grid;
+  gap: 3px;
+}
+
+.grapo-bricks-features strong {
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-size: 14px;
+}
+
+.grapo-bricks-features small {
+  color: #555;
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+.grapo-bricks-build-stage {
+  position: relative;
+  min-height: 275px;
+  overflow: hidden;
+  border: 1px solid #3e6254;
+  background-color: #238a4b;
+  background-image: radial-gradient(circle at 7px 7px, #4ebd72 0 4px, #1d773f 5px, transparent 6px);
+  background-size: 28px 28px;
+  box-shadow: inset 0 0 38px rgba(0,0,0,.28);
+  perspective: 600px;
+}
+
+.grapo-bricks-build-stage > span {
+  position: absolute;
+  z-index: 2;
+  top: 30px;
+  left: 28px;
+  color: #fff;
+  font-family: "Arial Black", Impact, sans-serif;
+  font-size: clamp(28px, 5vw, 52px);
+  letter-spacing: 4px;
+  text-shadow: 3px 3px 2px #173d27;
+}
+
+.grapo-bricks-demo-brick {
+  position: absolute;
+  left: 52%;
+  top: 53%;
+  width: 155px;
+  height: 72px;
+  border: 2px solid #081821;
+  background: linear-gradient(145deg, #314856, #0c1c28);
+  box-shadow: 16px 20px 15px rgba(0,0,0,.36), inset -10px -12px rgba(0,0,0,.25);
+  transform: translate(-50%, -50%) rotateX(57deg) rotateZ(-26deg);
+}
+
+.grapo-bricks-demo-brick i {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #081821;
+  border-radius: 50%;
+  background: #283f4e;
+  box-shadow: inset -4px -5px rgba(0,0,0,.25);
+  transform: translateZ(8px);
+}
+.grapo-bricks-demo-brick i:nth-child(1) { left: 15px; top: 11px; }
+.grapo-bricks-demo-brick i:nth-child(2) { left: 63px; top: 11px; }
+.grapo-bricks-demo-brick i:nth-child(3) { right: 15px; top: 11px; }
+.grapo-bricks-demo-brick i:nth-child(4) { left: 15px; bottom: 8px; }
+.grapo-bricks-demo-brick i:nth-child(5) { left: 63px; bottom: 8px; }
+.grapo-bricks-demo-brick i:nth-child(6) { right: 15px; bottom: 8px; }
+
+:root[data-grapo-bricks="true"] .grapo-bricks-build-stage button {
+  position: absolute;
+  z-index: 3;
+  right: 5px;
+  bottom: 5px;
+  left: 5px;
+  min-height: 46px;
+  border: 2px solid #26270c;
+  border-radius: 7px;
+  background: linear-gradient(#ffef71, #efc42b);
+  color: #111;
+  font-family: "Arial Black", Impact, sans-serif;
+  font-size: clamp(16px, 2.4vw, 25px);
+  text-shadow: 0 1px #fff5a1;
+}
+
+:root[data-grapo-bricks="true"] .community-feed-header {
+  padding: 8px;
+  border: 1px solid #6c7072;
+  background: #e4e4e2;
+}
+
+:root[data-grapo-bricks="true"] .community-feed-header h1 {
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-size: 17px;
+}
+
+:root[data-grapo-bricks="true"] .community-category-tabs {
+  gap: 0;
+  margin: 6px 0;
+  border: 1px solid #727678;
+  background: #e2e2df;
+}
+
+:root[data-grapo-bricks="true"] .community-category-tabs button {
+  border-width: 0 1px 0 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-grapo-bricks="true"] .community-profile-strip {
+  display: none;
+}
+
+:root[data-grapo-bricks="true"] .community-news-wall,
+:root[data-grapo-bricks="true"] :is(.community-game-card, .asset-market-card, .engine-doc-article, .social-community-sidebar, .social-group-content, .community-detail-panel, .community-modal) {
+  border: 1px solid #686c6e;
+  border-radius: 0;
+  background: #f6f6f4;
+  box-shadow: none;
+}
+
+:root[data-grapo-bricks="true"] .community-news-wall {
+  padding: 8px;
+}
+
+:root[data-grapo-bricks="true"] .community-game-grid {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #6c7072;
+}
+
+:root[data-grapo-bricks="true"] .community-game-cover-button {
+  aspect-ratio: 4 / 3;
+  border-bottom-width: 2px;
+}
+
+:root[data-grapo-bricks="true"] .community-game-card-body {
+  gap: 4px;
+  padding: 6px;
+}
+
+:root[data-grapo-bricks="true"] .community-game-card-title {
+  font-size: 11px;
+}
+
+:root[data-grapo-bricks="true"] .community-game-card-description {
+  min-height: 0;
+  font-size: 9px;
+}
+
+:root[data-grapo-bricks="true"] .asset-market-grid {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 9px;
+}
+
+:root[data-grapo-bricks="true"] :is(.asset-market-preview, .community-game-cover-button, .engine-intro-band > img, .community-news-card img) img,
+:root[data-grapo-bricks="true"] :is(.asset-market-preview img, .community-game-cover-button img, .community-news-card img) {
+  filter: saturate(.78) contrast(.96) sepia(.05);
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-corner-avatar {
+  position: fixed;
+  z-index: 45;
+  right: 18px;
+  bottom: 10px;
+  display: block;
+  width: 130px;
+  height: 185px;
+  pointer-events: none;
+  filter: drop-shadow(7px 10px 5px rgba(0,0,0,.3));
+  transform: rotate(-2deg);
+}
+
+.grapo-bricks-corner-avatar i {
+  position: absolute;
+  display: block;
+  border: 1px solid rgba(0,0,0,.5);
+  box-shadow: inset -8px -9px rgba(0,0,0,.14), inset 4px 4px rgba(255,255,255,.25);
+  font-style: normal;
+}
+
+.grapo-bricks-corner-avatar .head {
+  z-index: 4;
+  left: 41px;
+  top: 0;
+  width: 50px;
+  height: 32px;
+  border-radius: 5px;
+  background: #f7df32 url("assets/grapobrick/faces/classic-smile.png") center/contain no-repeat;
+}
+
+.grapo-bricks-corner-avatar .head::before,
+.grapo-bricks-corner-avatar .head::after {
+  content: none;
+}
+.grapo-bricks-corner-avatar .head::before { left: 14px; }
+.grapo-bricks-corner-avatar .head::after { right: 14px; }
+.grapo-bricks-corner-avatar .head span::after {
+  content: none;
+}
+
+.grapo-bricks-corner-avatar .torso {
+  z-index: 3;
+  left: 31px;
+  top: 32px;
+  width: 70px;
+  height: 69px;
+  background: #5b5c66;
+}
+.grapo-bricks-corner-avatar .arm { z-index: 2; top: 36px; width: 35px; height: 92px; background: #f7df32; }
+.grapo-bricks-corner-avatar .arm.left { left: 3px; transform: rotate(8deg); }
+.grapo-bricks-corner-avatar .arm.right { right: 1px; transform: rotate(-8deg); }
+.grapo-bricks-corner-avatar .leg { top: 98px; width: 41px; height: 67px; background: #3a9a61; }
+.grapo-bricks-corner-avatar .leg.left { left: 28px; transform: rotate(6deg); }
+.grapo-bricks-corner-avatar .leg.right { right: 24px; transform: rotate(-6deg); }
+
+/* Mouse de jogo exclusivo dos personagens GrapoBrick. */
+.grapo-bricks-game-cursor,
+.grapo-bricks-mouse-hint {
+  display: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+:root[data-grapo-bricks="true"] .stage-frame.grapobrick-mouse-camera #stage3DCanvas,
+:root[data-grapo-bricks="true"] .stage-frame.grapobrick-mouse-camera #stage3DCanvas:active {
+  cursor: none !important;
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-game-cursor.visible {
+  position: absolute;
+  z-index: 30;
+  display: block;
+  width: 25px;
+  height: 31px;
+  transform: translate(-3px, -3px);
+  filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, .48));
+}
+
+.grapo-bricks-game-cursor i,
+.grapo-bricks-game-cursor i::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  clip-path: polygon(0 0, 0 85%, 22% 65%, 38% 100%, 56% 91%, 40% 58%, 72% 58%);
+}
+
+.grapo-bricks-game-cursor i { background: #111; }
+.grapo-bricks-game-cursor i::after { inset: 3px 4px 5px 3px; background: #fff; }
+
+.grapo-bricks-game-cursor b {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  display: grid;
+  width: 13px;
+  height: 13px;
+  place-items: center;
+  border: 1px solid #201535;
+  background: #6d28d9;
+  color: #fff;
+  font: 900 8px/1 Arial, sans-serif;
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-game-cursor.orbiting {
+  width: 31px;
+  height: 31px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgba(25, 41, 54, .72);
+  box-shadow: 0 0 0 1px #17212a, inset 0 0 0 3px rgba(255,255,255,.15);
+}
+
+.grapo-bricks-game-cursor.orbiting i {
+  inset: 5px;
+  clip-path: polygon(50% 0, 67% 20%, 56% 20%, 56% 44%, 80% 44%, 80% 33%, 100% 50%, 80% 67%, 80% 56%, 56% 56%, 56% 80%, 67% 80%, 50% 100%, 33% 80%, 44% 80%, 44% 56%, 20% 56%, 20% 67%, 0 50%, 20% 33%, 20% 44%, 44% 44%, 44% 20%, 33% 20%);
+  background: #fff;
+}
+
+.grapo-bricks-game-cursor.orbiting i::after,
+.grapo-bricks-game-cursor.orbiting b { display: none; }
+
+:root[data-grapo-bricks="true"] .grapo-bricks-mouse-hint.visible {
+  position: absolute;
+  z-index: 29;
+  right: 50%;
+  bottom: 12px;
+  display: block;
+  padding: 6px 9px;
+  transform: translateX(50%);
+  border: 1px solid #24394a;
+  border-radius: 2px;
+  background: rgba(242, 242, 238, .88);
+  color: #203345;
+  box-shadow: 1px 2px 3px rgba(0,0,0,.3);
+  font: 700 10px/1.2 Verdana, sans-serif;
+  white-space: nowrap;
+  animation: grapo-bricks-mouse-hint 4.5s forwards;
+}
+
+@keyframes grapo-bricks-mouse-hint {
+  0%, 68% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Avatar editor exists only inside GrapoBrick mode. */
+:root:not([data-grapo-bricks="true"]) .grapo-bricks-avatar-panel {
+  display: none !important;
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-avatar-panel {
+  margin: 8px;
+  border: 1px solid #5f6467;
+  background: #f7f7f5;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #b9b9b6;
+}
+
+.grapo-bricks-avatar-panel[hidden] {
+  display: none !important;
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-avatar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 13px;
+  border-bottom: 1px solid #5b5f61;
+  background: linear-gradient(#f7f7f5, #dededb);
+}
+
+.grapo-bricks-avatar-heading span {
+  color: #386d99;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+}
+
+.grapo-bricks-avatar-heading h1 {
+  margin: 1px 0 3px;
+  color: #202326;
+  font: 900 25px/1 "Trebuchet MS", Verdana, sans-serif;
+}
+
+.grapo-bricks-avatar-heading p {
+  max-width: 620px;
+  margin: 0;
+  color: #555b5f;
+  font-size: 11px;
+}
+
+.grapo-bricks-avatar-heading > strong {
+  padding: 7px 10px;
+  border: 1px solid #385f80;
+  background: linear-gradient(#78a8cf, #4e83b4);
+  color: #fff;
+  text-shadow: 0 1px #294d6b;
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-avatar-editor {
+  display: grid;
+  grid-template-columns: minmax(340px, 1.45fr) minmax(275px, .75fr);
+  gap: 9px;
+  padding: 9px;
+  background: #d7d7d3;
+}
+
+.grapo-bricks-avatar-preview,
+.grapo-bricks-avatar-controls {
+  border: 1px solid #656a6c;
+  background: #efefec;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #aaa;
+}
+
+.grapo-bricks-avatar-preview {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.grapo-bricks-avatar-preview canvas {
+  display: block;
+  width: 100%;
+  height: min(58vw, 560px);
+  min-height: 390px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.grapo-bricks-avatar-preview canvas:active { cursor: grabbing; }
+
+.grapo-bricks-avatar-preview p {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid rgba(40, 58, 70, .65);
+  background: rgba(247, 247, 245, .86);
+  color: #263746;
+  text-align: center;
+  pointer-events: none;
+}
+
+.grapo-bricks-avatar-controls {
+  padding: 9px;
+}
+
+.grapo-bricks-avatar-control-title {
+  margin: -9px -9px 9px;
+  padding: 7px 9px;
+  border-bottom: 1px solid #4e6980;
+  background: linear-gradient(#76a5cb, #4f82ae);
+  color: #fff;
+  font-weight: 900;
+  text-shadow: 0 1px #315675;
+}
+
+.grapo-bricks-color-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-color-grid label {
+  display: grid;
+  grid-template-columns: 1fr 38px;
+  align-items: center;
+  min-height: 42px;
+  padding: 5px 7px;
+  border: 1px solid #898d8f;
+  background: #fff;
+  font-weight: 700;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #d1d1cf;
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-color-grid input[type="color"] {
+  width: 34px;
+  height: 30px;
+  padding: 2px;
+  cursor: pointer;
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-body-color-button {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 9px;
+  border: 2px solid #3d340d;
+  border-radius: 4px;
+  background: linear-gradient(#ffe875, #eec12d);
+  color: #171717;
+  font-size: 13px;
+  font-weight: 900;
+  text-shadow: 0 1px #fff5ad;
+}
+
+.grapo-bricks-body-color-button i {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  border: 1px solid #333;
+  vertical-align: middle;
+}
+
+.grapo-bricks-body-color-input {
+  position: fixed;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.grapo-bricks-body-editor {
+  margin-top: 10px;
+  border: 1px solid #686d70;
+  background: #fff;
+}
+
+.grapo-bricks-body-editor-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 7px;
+  border-bottom: 1px solid #4e6980;
+  background: linear-gradient(#76a5cb,#4f82ae);
+  color: #fff;
+  text-shadow: 0 1px #315675;
+}
+
+.grapo-bricks-body-editor-title span {
+  padding: 2px 5px;
+  border: 1px solid #294e6c;
+  background: #eaf4fb;
+  color: #23435d;
+  font-size: 9px;
+  text-shadow: none;
+}
+
+.grapo-bricks-body-parts {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 4px;
+  padding: 6px;
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-body-parts button {
+  min-width: 0;
+  min-height: 25px;
+  padding: 3px;
+  overflow: hidden;
+  font-size: 9px;
+  text-overflow: ellipsis;
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-body-parts button.active {
+  border-color: #244e70;
+  background: linear-gradient(#75a9d2,#3f79aa);
+  color: #fff;
+  font-weight: 900;
+}
+
+.grapo-bricks-body-editor > p { margin: 0 7px 6px; color: #62676a; font-size: 9px; line-height: 1.3; }
+.grapo-bricks-transform-groups { display: grid; gap: 5px; padding: 0 6px 6px; }
+.grapo-bricks-transform-groups fieldset { display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; min-width: 0; margin: 0; padding: 5px; border: 1px solid #a1a4a5; }
+.grapo-bricks-transform-groups legend { padding: 0 4px; color: #3d6483; font-size: 9px; font-weight: 900; }
+.grapo-bricks-transform-groups label { display: grid; grid-template-columns: 12px minmax(0,1fr); align-items: center; gap: 2px; color: #555; font-size: 9px; font-weight: 900; }
+:root[data-grapo-bricks="true"] .grapo-bricks-transform-groups input { min-width: 0; width: 100%; height: 24px; padding: 2px 3px; font-size: 10px; }
+:root[data-grapo-bricks="true"] #grapoBricksResetPartBtn { width: calc(100% - 12px); margin: 0 6px 6px; color: #78332d; font-size: 9px; font-weight: 900; }
+
+.grapo-bricks-avatar-saved {
+  display: grid;
+  gap: 2px;
+  margin-top: 10px;
+  padding: 8px;
+  border: 1px solid #668058;
+  background: #e7f1df;
+  color: #354d2a;
+}
+
+.grapo-bricks-avatar-saved strong { font-size: 11px; }
+.grapo-bricks-avatar-saved span { font-size: 10px; }
+
+.grapo-bricks-avatar-future {
+  margin: 10px 0 0;
+  border: 1px solid #9b9d9c;
+  background: #dededb;
+}
+
+.grapo-bricks-avatar-future div {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  padding: 6px 7px;
+  border-bottom: 1px solid #b4b4b1;
+}
+
+.grapo-bricks-avatar-future div:last-child { border-bottom: 0; }
+.grapo-bricks-avatar-future dt { font-weight: 900; }
+.grapo-bricks-avatar-future dd { margin: 0; color: #64686a; font-size: 10px; }
+
+.grapo-bricks-avatar-wardrobe {
+  margin-top: 10px;
+  border: 1px solid #777c7e;
+  background: #fff;
+}
+
+.grapo-bricks-avatar-wardrobe > strong {
+  display: block;
+  padding: 6px 7px;
+  border-bottom: 1px solid #777c7e;
+  background: linear-gradient(#ececeb,#d2d2d0);
+  font-size: 10px;
+}
+
+#grapoBricksAvatarEquipped > div {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  border-bottom: 1px solid #d4d4d1;
+}
+
+#grapoBricksAvatarEquipped > div > span { display: grid; min-width: 0; }
+#grapoBricksAvatarEquipped > div strong { overflow: hidden; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+#grapoBricksAvatarEquipped > div small { color: #666; font-size: 9px; }
+:root[data-grapo-bricks="true"] #grapoBricksAvatarEquipped button { min-height: 22px; color: #8d251f; font-size: 8px; font-weight: 900; }
+.grapo-bricks-wardrobe-empty { display: block; padding: 9px; color: #686c6e; font-size: 10px; text-align: center; }
+:root[data-grapo-bricks="true"] #grapoBricksAvatarOpenCatalogBtn { width: calc(100% - 12px); margin: 6px; font-weight: 900; }
+
+/* Catálogo clássico e criação de roupas GrapoBrick. */
+:root:not([data-grapo-bricks="true"]) .grapo-bricks-catalog-panel {
+  display: none !important;
+}
+
+.grapo-bricks-catalog-panel[hidden] { display: none !important; }
+
+:root[data-grapo-bricks="true"] .grapo-bricks-catalog-panel {
+  margin: 8px;
+  border: 1px solid #5f6467;
+  background: #d7d7d3;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #aaa;
+}
+
+.grapo-bricks-catalog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 10px 13px;
+  border-bottom: 1px solid #5b5f61;
+  background: linear-gradient(#f7f7f5, #dededb);
+}
+
+.grapo-bricks-catalog-heading span { color: #386d99; font-size: 10px; font-weight: 900; letter-spacing: 1.4px; }
+.grapo-bricks-catalog-heading h1 { margin: 1px 0 3px; font: 900 25px/1 "Trebuchet MS", Verdana, sans-serif; }
+.grapo-bricks-catalog-heading p { margin: 0; color: #555b5f; }
+.grapo-bricks-catalog-heading > strong { padding: 7px 10px; border: 1px solid #385f80; background: linear-gradient(#78a8cf,#4e83b4); color: #fff; text-shadow: 0 1px #294d6b; }
+
+.grapo-bricks-catalog-layout {
+  display: grid;
+  grid-template-columns: 205px minmax(360px, 1fr) 265px;
+  gap: 8px;
+  padding: 8px;
+}
+
+.grapo-bricks-catalog-sidebar,
+.grapo-bricks-catalog-content,
+.grapo-bricks-catalog-avatar {
+  min-width: 0;
+  border: 1px solid #656a6c;
+  background: #efefec;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #aaa;
+}
+
+.grapo-bricks-catalog-sidebar > strong,
+.grapo-bricks-catalog-avatar > strong {
+  display: block;
+  padding: 7px 8px;
+  border-bottom: 1px solid #4e6980;
+  background: linear-gradient(#76a5cb,#4f82ae);
+  color: #fff;
+  text-shadow: 0 1px #315675;
+}
+
+.grapo-bricks-catalog-sidebar nav { display: grid; padding: 6px; }
+:root[data-grapo-bricks="true"] .grapo-bricks-catalog-sidebar nav button { min-height: 28px; border-width: 0 0 1px; text-align: left; box-shadow: none; }
+:root[data-grapo-bricks="true"] .grapo-bricks-catalog-sidebar nav button.active { background: linear-gradient(#6ea1cc,#3975aa); color: #fff; font-weight: 900; }
+
+.grapo-bricks-create-catalog { margin: 6px; padding: 7px; border: 1px solid #8c8f90; background: #fff; }
+.grapo-bricks-create-catalog h2 { margin: 0 -7px 6px; padding: 5px 7px; border-bottom: 1px solid #8c8f90; background: #dededb; font-size: 13px; }
+.grapo-bricks-create-catalog p { margin: 0 0 7px; color: #62676a; font-size: 10px; line-height: 1.35; }
+.grapo-bricks-create-catalog label { display: grid; gap: 3px; margin: 6px 0; font-size: 10px; font-weight: 900; }
+:root[data-grapo-bricks="true"] .grapo-bricks-create-catalog :is(input,select) { min-width: 0; width: 100%; padding: 5px; }
+:root[data-grapo-bricks="true"] #grapoBricksDownloadTemplateBtn { width: 100%; border: 2px solid #385c76; background: linear-gradient(#dff2ff,#90c1e1); color: #173a55; font-weight: 900; }
+:root[data-grapo-bricks="true"] #grapoBricksPostClothingBtn { width: 100%; margin-top: 5px; background: linear-gradient(#ffe875,#eec12d); color: #171717; font-weight: 900; }
+:root[data-grapo-bricks="true"] #grapoBricksOpenItemCreatorBtn { width: 100%; margin-bottom: 7px; border: 2px solid #315f3a; background: linear-gradient(#dff4d7,#81bd6d); color: #193b20; font-size: 9px; font-weight: 900; }
+.grapo-bricks-create-catalog small { display: block; margin-top: 6px; color: #666; line-height: 1.3; }
+
+.grapo-bricks-catalog-content { padding: 7px; }
+.grapo-bricks-catalog-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(155px,1fr)); gap: 7px; }
+.grapo-bricks-catalog-card { position: relative; overflow: hidden; border: 1px solid #777c7e; background: #fff; box-shadow: 1px 1px #c1c1be; }
+.grapo-bricks-catalog-card.equipped { border: 2px solid #3d7b31; background: #eff8e9; }
+.grapo-bricks-catalog-delete,
+:root[data-grapo-bricks="true"] .grapo-bricks-catalog-delete {
+  position: absolute;
+  z-index: 2;
+  top: 5px;
+  right: 5px;
+  width: 25px;
+  min-width: 25px;
+  height: 25px;
+  min-height: 25px;
+  padding: 0;
+  border: 2px solid #6f0808;
+  border-radius: 2px;
+  background: linear-gradient(#ef4a42, #b9140d);
+  box-shadow: 1px 1px 0 rgba(0,0,0,.35);
+  color: #fff;
+  font: 900 20px/19px Arial, sans-serif;
+  text-align: center;
+  text-shadow: 0 1px #670000;
+}
+:root[data-grapo-bricks="true"] .grapo-bricks-catalog-delete:hover:not(:disabled) { background: linear-gradient(#ff655d, #cf1d15); }
+:root[data-grapo-bricks="true"] .grapo-bricks-catalog-delete:disabled {
+  border-color: #765858;
+  background: #a98787;
+  cursor: not-allowed;
+  opacity: .72;
+}
+.grapo-bricks-catalog-card > img { display: block; width: 100%; aspect-ratio: 1.2; object-fit: cover; border-bottom: 1px solid #8f9394; background: #c9dbe6; }
+.grapo-bricks-catalog-card > div { display: grid; gap: 3px; padding: 6px; }
+.grapo-bricks-catalog-card strong { overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.grapo-bricks-catalog-card span { color: #65696b; font-size: 9px; }
+.grapo-bricks-catalog-card small { width: max-content; padding: 2px 4px; border: 1px solid #87919a; background: #e8eef2; color: #344b5d; }
+.grapo-bricks-catalog-card > div > div { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 3px; }
+
+.grapo-bricks-catalog-detail { display: grid; grid-template-columns: 126px 1fr; gap: 9px; margin-bottom: 8px; padding: 7px; border: 1px solid #5e7a91; background: #e6f0f7; }
+.grapo-bricks-catalog-detail[hidden] { display: none; }
+.grapo-bricks-catalog-detail img { width: 126px; height: 105px; object-fit: cover; border: 1px solid #697073; }
+.grapo-bricks-catalog-detail > div { display: grid; align-content: center; gap: 5px; }
+.grapo-bricks-catalog-detail h2,.grapo-bricks-catalog-detail p { margin: 0; }
+.grapo-bricks-catalog-detail small { color: #5d6265; }
+.grapo-bricks-catalog-detail button { width: max-content; }
+.grapo-bricks-catalog-empty { padding: 30px; color: #666; text-align: center; }
+
+.grapo-bricks-catalog-avatar { position: sticky; top: 6px; align-self: start; padding-bottom: 7px; }
+.grapo-bricks-catalog-avatar canvas { display: block; width: calc(100% - 12px); height: 340px; margin: 6px; border: 1px solid #596267; background: #c4d9e8; cursor: grab; touch-action: none; }
+.grapo-bricks-catalog-avatar canvas:active { cursor: grabbing; }
+.grapo-bricks-catalog-avatar p { margin: 5px 8px; color: #596064; font-size: 9px; text-align: center; }
+:root[data-grapo-bricks="true"] #grapoBricksCatalogOpenAvatarBtn { display: block; margin: 7px auto 0; font-weight: 900; }
+
+/* Publicação e revisão são exclusivas do GrapoBrick. */
+.grapo-bricks-clothing-overlay,
+.grapo-bricks-clothing-overlay[hidden],
+:root:not([data-grapo-bricks="true"]) .grapo-bricks-clothing-overlay {
+  display: none !important;
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-clothing-overlay:not([hidden]) {
+  position: fixed;
+  z-index: 10020;
+  inset: 0;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(21,27,30,.72);
+}
+
+body.grapo-bricks-dialog-open { overflow: hidden; }
+
+.grapo-bricks-clothing-dialog {
+  width: min(940px,100%);
+  max-height: calc(100dvh - 36px);
+  overflow: auto;
+  border: 2px solid #4e5355;
+  background: #e7e7e4;
+  box-shadow: 5px 7px 0 rgba(0,0,0,.28), inset 1px 1px #fff;
+}
+
+.grapo-bricks-clothing-dialog > header {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #31536d;
+  background: linear-gradient(#79a9cf,#4b7eaa);
+  color: #fff;
+  text-shadow: 0 1px #2e526f;
+}
+
+.grapo-bricks-clothing-dialog > header span { font-size: 9px; font-weight: 900; letter-spacing: 1.2px; }
+.grapo-bricks-clothing-dialog > header h2 { margin: 1px 0 0; font: 900 19px/1 "Trebuchet MS",Verdana,sans-serif; }
+:root[data-grapo-bricks="true"] #grapoBricksClothingCloseBtn { width: 30px; min-height: 27px; padding: 0; font-size: 19px; font-weight: 900; }
+
+.grapo-bricks-clothing-dialog-body {
+  display: grid;
+  grid-template-columns: minmax(260px,.78fr) minmax(350px,1.22fr);
+  gap: 9px;
+  padding: 9px;
+}
+
+#grapoBricksClothingForm,
+.grapo-bricks-clothing-review {
+  min-width: 0;
+  border: 1px solid #6d7274;
+  background: #f6f6f4;
+  box-shadow: inset 1px 1px #fff,inset -1px -1px #aaa;
+}
+
+#grapoBricksClothingForm { display: grid; align-content: start; gap: 8px; padding: 10px; }
+#grapoBricksClothingForm label { display: grid; gap: 3px; font-size: 10px; font-weight: 900; }
+.grapo-bricks-clothing-part-fields { display: grid; gap: 7px; min-width: 0; margin: 0; padding: 8px; border: 1px solid #8b8f91; background: #ebebe8; }
+.grapo-bricks-clothing-part-fields[hidden] { display: none; }
+.grapo-bricks-clothing-part-fields legend { padding: 0 5px; color: #365f81; font-size: 9px; font-weight: 900; }
+:root[data-grapo-bricks="true"] #grapoBricksClothingForm :is(input,textarea,select) { width: 100%; min-width: 0; padding: 6px; }
+#grapoBricksClothingForm label small { color: #676b6d; font-size: 9px; font-weight: 400; }
+#grapoBricksClothingStatus { min-height: 30px; margin: 0; padding: 6px; border: 1px solid #9b9d9c; background: #e8e8e5; color: #4d5356; font-size: 10px; line-height: 1.35; }
+#grapoBricksClothingStatus.success { border-color: #668058; background: #e7f1df; color: #354d2a; }
+#grapoBricksClothingStatus.error { border-color: #a15d57; background: #f7e1de; color: #792c26; }
+#grapoBricksClothingStatus.working { border-color: #5e7a91; background: #e6f0f7; color: #264d6a; }
+
+.grapo-bricks-clothing-review[hidden] { display: none; }
+.grapo-bricks-clothing-review > div { display: flex; justify-content: space-between; gap: 8px; padding: 7px 8px; border-bottom: 1px solid #4e6980; background: linear-gradient(#76a5cb,#4f82ae); color: #fff; }
+.grapo-bricks-clothing-review > div span { overflow: hidden; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.grapo-bricks-clothing-review canvas { display: block; width: 100%; height: min(55vh,520px); min-height: 370px; background: #c4d9e8; cursor: grab; touch-action: none; }
+.grapo-bricks-clothing-review canvas:active { cursor: grabbing; }
+.grapo-bricks-clothing-review > p { margin: 0; padding: 6px; border-top: 1px solid #6d7274; color: #565d61; font-size: 9px; text-align: center; }
+
+.grapo-bricks-clothing-dialog > footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  padding: 8px 10px;
+  border-top: 1px solid #666b6d;
+  background: #d6d6d3;
+}
+
+:root[data-grapo-bricks="true"] .grapo-bricks-clothing-dialog > footer button { min-width: 135px; font-weight: 900; }
+:root[data-grapo-bricks="true"] .grapo-bricks-clothing-dialog button:disabled { opacity: .52; cursor: not-allowed; }
+
+/* Creator Studio: o caminho básico fica curto e os encaixes avançados permanecem acessíveis. */
+.grapo-bricks-item-creator-dialog { width: min(1040px,100%); }
+:root[data-grapo-bricks="true"] #grapoBricksItemCreatorCloseBtn { width: 30px; min-height: 27px; padding: 0; font-size: 19px; font-weight: 900; }
+.grapo-bricks-creator-tabs { display: flex; gap: 5px; padding: 7px 9px; border-bottom: 1px solid #777c7e; background: #d4d4d1; }
+:root[data-grapo-bricks="true"] .grapo-bricks-creator-tabs button { min-width: 135px; font-weight: 900; }
+:root[data-grapo-bricks="true"] .grapo-bricks-creator-tabs button.active { border-color: #31536d; background: linear-gradient(#75a6ce,#4d80ae); color: #fff; }
+#grapoBricksItemCreatorForm { display: grid; align-content: start; gap: 8px; min-width: 0; padding: 10px; border: 1px solid #6d7274; background: #f6f6f4; box-shadow: inset 1px 1px #fff,inset -1px -1px #aaa; }
+#grapoBricksItemCreatorForm > label,
+.grapo-bricks-creator-kind-fields > label { display: grid; gap: 3px; font-size: 10px; font-weight: 900; }
+:root[data-grapo-bricks="true"] #grapoBricksItemCreatorForm :is(input,textarea,select) { width: 100%; min-width: 0; padding: 6px; }
+#grapoBricksItemCreatorForm label small { color: #676b6d; font-size: 9px; font-weight: 400; }
+.grapo-bricks-creator-intro { display: grid; gap: 2px; padding: 7px; border: 1px solid #668058; background: #e7f1df; }
+.grapo-bricks-creator-intro strong { color: #284b2e; font-size: 12px; }
+.grapo-bricks-creator-intro span { color: #4d6250; font-size: 9px; line-height: 1.35; }
+.grapo-bricks-creator-kind-fields { display: grid; gap: 8px; }
+.grapo-bricks-creator-kind-fields[hidden] { display: none; }
+.grapo-bricks-creator-presets { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
+:root[data-grapo-bricks="true"] .grapo-bricks-creator-presets button { min-width: 0; padding-inline: 3px; font-size: 8px; }
+#grapoBricksItemCreatorForm label.grapo-bricks-creator-check { display: flex; align-items: center; gap: 6px; }
+:root[data-grapo-bricks="true"] #grapoBricksItemCreatorForm .grapo-bricks-creator-check input { width: auto; }
+.grapo-bricks-creator-advanced { border: 1px solid #838789; background: #e8e8e5; }
+.grapo-bricks-creator-advanced summary { padding: 7px; color: #365f81; font-size: 9px; font-weight: 900; cursor: pointer; }
+.grapo-bricks-creator-transform-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; padding: 0 7px 7px; }
+.grapo-bricks-creator-transform-grid fieldset { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3px; min-width: 0; margin: 0; padding: 5px; border: 1px solid #9a9d9e; background: #f5f5f3; }
+.grapo-bricks-creator-transform-grid legend { padding: 0 3px; font-size: 8px; font-weight: 900; }
+.grapo-bricks-creator-transform-grid label { display: grid; gap: 2px; color: #555; font-size: 8px; font-weight: 900; }
+:root[data-grapo-bricks="true"] #grapoBricksItemCreatorForm .grapo-bricks-creator-transform-grid input { padding: 4px 2px; }
+.grapo-bricks-creator-transform-actions { display: flex; gap: 5px; padding: 0 7px 7px; }
+:root[data-grapo-bricks="true"] .grapo-bricks-creator-transform-actions button { flex: 1; min-width: 0; font-size: 8px; }
+#grapoBricksCreatorStatus { min-height: 30px; margin: 0; padding: 6px; border: 1px solid #9b9d9c; background: #e8e8e5; color: #4d5356; font-size: 10px; line-height: 1.35; }
+#grapoBricksCreatorStatus.success { border-color: #668058; background: #e7f1df; color: #354d2a; }
+#grapoBricksCreatorStatus.error { border-color: #a15d57; background: #f7e1de; color: #792c26; }
+#grapoBricksCreatorStatus.working { border-color: #5e7a91; background: #e6f0f7; color: #264d6a; }
+.grapo-bricks-item-review { display: block; }
+.grapo-bricks-item-review canvas { height: min(61vh,590px); min-height: 420px; }
+
+/* The editor receives the same old-web materials without changing its layout logic. */
+:root[data-grapo-bricks="true"] .app-shell {
+  background-color: #b8c5b4;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.16) 0 1px, transparent 1px 3px);
+  font-family: Verdana, Tahoma, Arial, sans-serif;
+}
+
+:root[data-grapo-bricks="true"] :is(.topbar, .palette-panel, .script-panel, .stage-panel, .settings-modal, .behavior-modal, .plugin-modal, .new-project-modal, .asset-drawer, .project-browser-modal) {
+  border: 1px solid #575c5e;
+  border-radius: 0;
+  background: #e7e7e4;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #a8a8a5;
+}
+
+:root[data-grapo-bricks="true"] :is(.topbar, .panel-bar, .script-tabs, .editor-mode-tabs, .settings-tabs, .modal-titlebar) {
+  background: linear-gradient(#75a6ce, #4d80ae);
+  color: #fff;
+}
+
+:root[data-grapo-bricks="true"] .script-area {
+  background-color: #e0e0dc;
+  background-image: radial-gradient(#aeb1ad 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+:root[data-grapo-bricks="true"] .stage-frame {
+  border: 3px ridge #c9c9c6;
+  border-radius: 0;
+  background: #fff;
+}
+
+@media (max-width: 900px) {
+  :root[data-grapo-bricks="true"] .community-view {
+    width: 100%;
+    margin: 0;
+    border-width: 0;
+  }
+  :root[data-grapo-bricks="true"] .grapo-bricks-masthead { grid-template-columns: 1fr auto; }
+  .grapo-bricks-wordmark { grid-column: 1; }
+  :root[data-grapo-bricks="true"] #grapoBricksMastheadCreateBtn { grid-column: 2; min-width: 165px; }
+  :root[data-grapo-bricks="true"] .community-topbar { flex-wrap: wrap; }
+  :root[data-grapo-bricks="true"] .community-nav {
+    flex-basis: 100%;
+    width: 100%;
+    overflow: visible;
+    justify-content: center;
+  }
+  :root[data-grapo-bricks="true"] .community-profile-button { display: none; }
+  :root[data-grapo-bricks="true"] .grapo-bricks-home-grid { grid-template-columns: 150px minmax(0, 1fr); }
+  .grapo-bricks-playworld { grid-template-columns: 1fr; }
+  .grapo-bricks-playworld > header { grid-column: 1; }
+  :root[data-grapo-bricks="true"] .grapo-bricks-avatar-editor { grid-template-columns: 1fr; }
+  .grapo-bricks-avatar-preview canvas { height: 500px; }
+  .grapo-bricks-catalog-layout { grid-template-columns: 190px 1fr; }
+  .grapo-bricks-catalog-avatar { position: static; grid-column: 1 / -1; }
+  .grapo-bricks-catalog-avatar canvas { height: 430px; }
+  .grapo-bricks-clothing-dialog-body { grid-template-columns: 1fr; }
+  .grapo-bricks-clothing-review canvas { height: 460px; }
+  .grapo-bricks-creator-transform-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  :root[data-grapo-bricks="true"] .grapo-bricks-masthead { grid-template-columns: 1fr; padding: 8px; }
+  .grapo-bricks-wordmark, :root[data-grapo-bricks="true"] #grapoBricksMastheadCreateBtn { grid-column: 1; justify-self: center; }
+  :root[data-grapo-bricks="true"] #grapoBricksMastheadCreateBtn { min-width: 210px; margin: 5px 0 0; }
+  :root[data-grapo-bricks="true"] .grapo-bricks-home-grid { grid-template-columns: 1fr; }
+  .grapo-bricks-login-panel { min-height: auto; }
+  .grapo-bricks-mini-avatar { display: none; }
+  .grapo-bricks-playworld { grid-template-rows: auto auto auto; }
+  .grapo-bricks-build-stage { min-height: 300px; }
+  :root[data-grapo-bricks="true"] .grapo-bricks-corner-avatar { display: none; }
+  .grapo-bricks-avatar-heading > strong { display: none; }
+  .grapo-bricks-avatar-preview canvas { height: 410px; min-height: 330px; }
+  .grapo-bricks-color-grid { grid-template-columns: 1fr; }
+  .grapo-bricks-catalog-heading > strong { display: none; }
+  .grapo-bricks-catalog-layout { grid-template-columns: 1fr; }
+  .grapo-bricks-catalog-avatar { grid-column: 1; }
+  .grapo-bricks-catalog-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  :root[data-grapo-bricks="true"] .grapo-bricks-clothing-overlay:not([hidden]) { padding: 0; }
+  .grapo-bricks-clothing-dialog { width: 100%; max-height: 100dvh; border-width: 0; }
+  .grapo-bricks-clothing-review canvas { height: 390px; min-height: 320px; }
+  .grapo-bricks-clothing-dialog > footer button { min-width: 0 !important; flex: 1; }
+  .grapo-bricks-creator-presets { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
